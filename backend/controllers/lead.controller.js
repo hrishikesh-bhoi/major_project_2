@@ -30,10 +30,10 @@ async function createMultipleLeads(leadsData) {
 }
 
 // Get all leads from the database
-async function getAllLeads() {
+async function getAllLeads(filters) {
     try {
 
-        const allLeads = await Lead.find();
+        const allLeads = await Lead.find(filters);
 
         return allLeads;
 

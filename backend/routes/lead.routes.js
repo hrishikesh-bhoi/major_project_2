@@ -53,7 +53,8 @@ router.post("/bulk", async (req, res) => {
 // GET API to fetch all leads
 router.get("/", async (req, res) => {
     try {
-        const leads = await getAllLeads();  
+        const filters = req.query;
+        const leads = await getAllLeads(filters);  
         
         if (leads.length !== 0) {
             res.status(200).json({
