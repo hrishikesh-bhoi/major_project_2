@@ -7,6 +7,7 @@ const agentRoutes = require("./routes/agent.routes");
 const leadRoutes = require("./routes/lead.routes");
 const commentRoutes = require("./routes/comment.routes");
 const tagRoutes = require("./routes/tag.routes");
+const reportRoutes = require("./routes/report.routes");
 
 // Load environment variables
 dotenv.config();
@@ -27,7 +28,7 @@ app.use("/api/agents", agentRoutes);
 app.use("/api/leads", leadRoutes);
 app.use("/api/leads", commentRoutes);
 app.use("/api/tags", tagRoutes);
-
+app.use("/api/reports", reportRoutes);
 //server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, async () => {
