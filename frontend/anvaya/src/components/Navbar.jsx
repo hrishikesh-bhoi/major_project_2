@@ -1,12 +1,14 @@
+import { NavLink } from "react-router-dom";
+
 function Navbar() {
 
     return (
         <>
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-3 py-3">
             <div className="container-fluid">
-                <a className="navbar-brand" href="/">
+                <NavLink className="navbar-brand" to="/">
                     Anvaya CRM
-                </a>
+                </NavLink>
                 <button
                 className="navbar-toggler"
                 type="button"
@@ -16,26 +18,26 @@ function Navbar() {
                     <span className="navbar-toggler-icon"></span>
                 </button>
                     <div className="collapse navbar-collapse" id="navbarMenu">
-                        <ul className="navbar-nav ms-auto">
+                        <ul className="navbar-nav ms-auto gap-3">
                             <li className="nav-item">
-                                <a className="nav-link" href="/">
-                                Dashboard
-                                </a>
+                                <NavLink className="nav-link" to="/">
+                                    Dashboard
+                                </NavLink>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/leads">
-                                Leads
-                                </a>
+                                <NavLink className="nav-link" to="/leads">
+                                    Leads
+                                </NavLink>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/agents">
-                                Sales Agents
-                                </a>
+                                <NavLink className="nav-link" to="/agents">
+                                    Sales Agents
+                                </NavLink>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/reports">
-                                Reports
-                                </a>
+                                <NavLink className="nav-link" to="/reports">
+                                    Reports
+                                </NavLink>
                             </li>
                         </ul>
                     </div>
