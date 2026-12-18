@@ -42,6 +42,16 @@ async function getAllLeads(filters) {
     }
 }
 
+// Get a lead by ID from the database
+async function getLeadById(leadId) {
+    try {
+        const lead = await Lead.findById(leadId);
+        return lead;
+    } catch (error) {
+        throw error;
+    }
+}
+
 // Update an existing lead in the database
 async function updateLead(leadId, updatedData) {
     try {
@@ -78,6 +88,7 @@ module.exports = {
     createLead,
     createMultipleLeads,
     getAllLeads,
+    getLeadById,
     updateLead,
     deleteLead
 };

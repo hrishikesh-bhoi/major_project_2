@@ -6,6 +6,7 @@ const {
     createLead,
     createMultipleLeads,
     getAllLeads,
+    getLeadById,
     updateLead,
     deleteLead         
 } = require("../controllers/lead.controller");
@@ -71,6 +72,30 @@ router.get("/", async (req, res) => {
     } catch (error) {
         res.status(500).json({
             message: "Error fetching leads.",   
+            error: error.message
+        });
+    }
+});
+
+// GET API to fetch a lead by ID
+router.get("/:id", async (req, res) => {
+    try {
+        const lead = await getLeadById(req.params.id);
+        if (lead) {
+            res.status(200).json({
+                message: "Lead fetched successfully.",      
+                data: {
+                    lead: lead
+                }
+            });
+        } else {
+            res.status(404).json({
+                message: "Lead not found."
+            });
+        }   
+    } catch (error) {
+        res.status(500).json({
+            message: "Error fetching lead.",
             error: error.message
         });
     }
