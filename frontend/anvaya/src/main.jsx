@@ -10,6 +10,7 @@ import Leads from './pages/Leads.jsx';
 import Agents from './pages/Agents.jsx';
 import Reports from './pages/Reports.jsx';
 import LeadDetails from './pages/LeadDetails.jsx';
+import LeadStatus from './pages/LeadStatus.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
       {
         path: 'leads/:id',
         element: <LeadDetails />
+      },
+      {
+        path: 'lead-status',
+        element: <LeadStatus />
       }
     ]
   }

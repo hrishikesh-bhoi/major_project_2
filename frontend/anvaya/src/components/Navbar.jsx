@@ -39,6 +39,11 @@ function Navbar() {
                                     Reports
                                 </NavLink>
                             </li>
+                            <li className="nav-item">
+                                <NavLink className="nav-link" to="/lead-status">
+                                    Lead Status
+                                </NavLink>
+                            </li>
                         </ul>
                     </div>
             </div>

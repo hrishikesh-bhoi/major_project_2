@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 function Leads() {
   const [leads, setLeads] = useState([]);
@@ -361,7 +362,11 @@ try {
               {sortedLeads.length > 0 ? (
                 sortedLeads.map((lead) => (
                   <tr key={lead._id}>
-                    <td>{lead.name}</td>
+                    <td>
+                      <Link to={`/leads/${lead._id}`}>
+                      {lead.name}
+                      </Link>
+                      </td>
                     <td>{lead.source}</td>
                     <td>{lead.status}</td>
                     <td>{lead.priority}</td>
