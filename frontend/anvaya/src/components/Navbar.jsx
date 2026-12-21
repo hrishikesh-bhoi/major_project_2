@@ -44,6 +44,11 @@ function Navbar() {
                                     Lead Status
                                 </NavLink>
                             </li>
+                            <li className="nav-item">
+                                <NavLink className="nav-link" to="/sales-agent-view">
+                                    Sales Agent View
+                                </NavLink>
+                            </li>
                         </ul>
                     </div>
             </div>

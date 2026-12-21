@@ -11,6 +11,7 @@ import Agents from './pages/Agents.jsx';
 import Reports from './pages/Reports.jsx';
 import LeadDetails from './pages/LeadDetails.jsx';
 import LeadStatus from './pages/LeadStatus.jsx'
+import SalesAgentView from './pages/SalesAgentView.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
@@ -42,6 +43,10 @@ const router = createBrowserRouter([
       {
         path: 'lead-status',
         element: <LeadStatus />
+      },
+      {
+        path: 'sales-agent-view',
+        element: <SalesAgentView />
       }
     ]
   }

@@ -5,6 +5,7 @@ function LeadStatus() {
 
     const [leads, setLeads] = useState([]);
     const [loading, setLoading] = useState(true)
+    const [priorityFilter, setPriorityFilter] = useState("All");
 
     useEffect(() => {
   const fetchLeads = async () => {
@@ -34,7 +35,10 @@ const statuses = ["New", "Contacted", "Qualified", "Proposal Sent", "Closed"];
 
 const groupedLeads = statuses.map(status => ({
   status,
-  leads: leads.filter(lead => lead.status === status)
+  leads: leads.filter(lead =>
+    lead.status === status &&
+    (priorityFilter === "All" || lead.priority === priorityFilter)
+  )
 }))
 
     return (
@@ -44,6 +48,21 @@ const groupedLeads = statuses.map(status => ({
         <div className="container mt-4">
             <h2>Lead Status View</h2>
             <p>View and manage leads by their current status.</p>
+
+            <div className="mb-3">
+  <label className="form-label">Filter by Priority:</label>
+
+  <select
+    className="form-select"
+    value={priorityFilter}
+    onChange={(e) => setPriorityFilter(e.target.value)}
+  >
+    <option value="All">All Priorities</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+</div>
 
             {!loading && (
   <div className="row mt-4">
