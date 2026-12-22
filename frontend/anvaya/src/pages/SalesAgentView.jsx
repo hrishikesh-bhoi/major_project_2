@@ -6,6 +6,9 @@ function SalesAgentView() {
     const [agents, setAgents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [leads, setLeads] = useState([])
+    const [statusFilter, setStatusFilter] = useState("All")
+    const [priorityFilter, setPriorityFilter] = useState("All")
+    const [sortOrder, setSortOrder] = useState("None");
 
     useEffect(() => {
         const fetchAgents = async () => {
@@ -47,14 +50,61 @@ function SalesAgentView() {
     <div className="container mt-4">
       <h2>Sales Agent View</h2>
       <p>View sales agents and their assigned leads.</p>
+      <div className="mb-3">
+        <label className="form-label mb-2">Filter by Status:</label>
+
+        <select className="form-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+          <option value="All">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Qualified">Qualified</option>
+          <option value="Proposal Sent">Proposal Sent</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+      <div className="mb-3">
+        <label className="form-label mb-2">Filter by Priority:</label>
+        <select
+        className="form-select" value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}
+        >
+          <option value="All">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+      <div className="mb-3">
+        <label className="form-label mb-2">Sort by Time to Close:</label>
+
+        <select 
+        className="form-select" value={sortOrder}
+        onChange={(e) => setSortOrder(e.target.value)}
+        >
+          <option value="None">Default Order</option>
+          <option value="Ascending">Shortest First</option>
+          <option value="Descending">Longest First</option>
+        </select>
+      </div>
 
       {!loading && (
   <div className="row mt-4">
 
     {agents.map(agent => {
         const assignedLeads = leads.filter(
-            lead => lead.salesAgent === agent._id
-            );
+            lead => lead.salesAgent === agent._id && 
+            (statusFilter === "All" || lead.status === statusFilter) &&
+            (priorityFilter === "All" || lead.priority === priorityFilter)
+            )
+            .sort((a,b) => {
+              if(sortOrder === "Ascending") {
+                return a.timeToClose - b.timeToClose;
+              }
+
+              if (sortOrder === "Descending") {
+                return b.timeToClose - a.timeToClose
+              }
+              return 0;
+            });
             
   return (
     <div className="col-md-4 mb-4" key={agent._id}>
@@ -75,6 +125,10 @@ function SalesAgentView() {
                 <li className="list-group-item" key={lead._id}>
                   <Link to={`/leads/${lead._id}`}>
                   {lead.name}
+                  <br />
+                  <small className="text-muted">
+                    Status: {lead.status} | Time to Close: {lead.timeToClose} days
+                  </small>
                   </Link>
                 </li>
                  ))}
