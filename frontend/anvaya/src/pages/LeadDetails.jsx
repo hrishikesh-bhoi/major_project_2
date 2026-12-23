@@ -308,40 +308,58 @@ return (
     placeholder="Education, Interested"
   />
 </div>
-<button
-  type="button"
-  className="btn btn-secondary"
-  onClick={() => setIsEditing(false)}
->
-  Cancel
-</button>
-<button
-  type="button"
-  className="btn btn-success ms-2"
-  onClick={handleUpdateLead}
->
-  Update Lead
-</button>
+<div className="d-flex gap-2 mt-4">
+  <button
+    type="button"
+    className="btn btn-outline-secondary px-4"
+    onClick={() => setIsEditing(false)}
+  >
+    Cancel
+  </button>
+
+  <button
+    type="button"
+    className="btn btn-success px-4"
+    onClick={handleUpdateLead}
+  >
+    Update Lead
+  </button>
+</div>
   </div>
 ) : (
-  <div className="card p-4">
+<div className="card p-4">
 
-      <h4>{lead.name}</h4>
-      <button className="btn btn-primary" onClick={handleEditClick} >Edit Lead</button>
+  <div className="d-flex justify-content-between align-items-center">
+    <h4 className="mb-0">{lead.name}</h4>
 
-      <p><strong>Source:</strong> {lead.source}</p>
-      <p><strong>Status:</strong> {lead.status}</p>
-      <p><strong>Priority:</strong> {lead.priority}</p>
-      <p><strong>Time to Close:</strong> {lead.timeToClose} days</p>
-      <p>
-        <strong>Sales Agent: </strong>
-        {agentsList.find((agent) => agent._id === lead.salesAgent)?.name || "Unknown"}
-     </p>
+    <button
+      type="button"
+      className="btn btn-primary btn-sm px-3"
+      onClick={handleEditClick}
+    >
+      Edit Lead
+    </button>
+  </div>
 
-      <p>
-        <strong>Tags:</strong> {lead.tags.join(", ")}
-      </p>
-    </div>
+  <hr />
+
+  <div className="text-start mt-2">
+    <p><strong>Source:</strong> {lead.source}</p>
+    <p><strong>Status:</strong> {lead.status}</p>
+    <p><strong>Priority:</strong> {lead.priority}</p>
+    <p><strong>Time to Close:</strong> {lead.timeToClose} days</p>
+
+    <p>
+      <strong>Sales Agent:</strong>{" "}
+      {agentsList.find(agent => agent._id === lead.salesAgent)?.name || "Unknown"}
+    </p>
+
+    <p className="mb-0">
+      <strong>Tags:</strong> {lead.tags.join(", ")}
+    </p>
+  </div>
+
+</div>
 )}
 <hr className="my-4" />
 
@@ -389,7 +407,7 @@ return (
     value={commentText}
     onChange={(e) => setCommentText(e.target.value)}
   />
-  <button className="btn btn-primary mt-2"
+  <button className="btn btn-primary mt-2 mb-2"
   onClick={handleAddComment}
   >
   Add Comment

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 function Dashboard() {
   const [leads, setLeads] = useState([]);
@@ -83,7 +84,11 @@ fetchLeads()
              
                 {leads.map((lead) => (
                   <tr key={lead._id}>
-                          <td>{lead.name}</td>
+                          <td>
+                            <Link to={`/leads/${lead._id}`}>
+                            {lead.name}
+                            </Link>
+                            </td>
                           <td>{lead.source}</td>
                           <td>{lead.status}</td>
                           <td>{lead.priority}</td>
